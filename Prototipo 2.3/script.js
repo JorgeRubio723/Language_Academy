@@ -2,7 +2,7 @@
 const $ = (id) => document.getElementById(id);
 const XP_POR_LECCION = 10;
 const XP_POR_NIVEL = 100;
-const ABECEDARIO = './imagenes/Abecedario-lsm.JPEG';
+const ABECEDARIO = './imagenes/Abecedario-lsm.jpeg';
 const ICONOS = { letras: '🔤', palabras: '💬', conversacion: '🗣️' };
 
 // Mapeo de letras a sus archivos individuales en ./imagenes/
@@ -11,7 +11,7 @@ const CODIGOS_LETRAS = {
   K: 'k', L: 'l', LL: 'll', M: 'm', N: 'n', Ñ: 'ñ', O: 'o', P: 'p', Q: 'q',
   R: 'r', S: 's', T: 't', U: 'u', V: 'v', W: 'w', X: 'x', Y: 'y', Z: 'z'
 };
-const rutaLetra = (letra) => `./imagenes/${CODIGOS_LETRAS[letra] || letra.toLowerCase()}.PNG`;
+const rutaLetra = (letra) => letra === 'LL' ? './imagenes/LL.PNG' : `./imagenes/${(CODIGOS_LETRAS[letra] || letra.toLowerCase())}.png`;
 
 // Letras que requieren movimiento además de postura
 const LETRAS_CON_MOVIMIENTO = new Set(['J', 'K', 'LL', 'Ñ', 'Q', 'X', 'Z']);
