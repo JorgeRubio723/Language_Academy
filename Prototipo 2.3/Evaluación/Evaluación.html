@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Principal Evaluación</title>
+   <link rel="stylesheet" href="Colores.CSS">
+</head>
+<body>
+   <div class="container">
+   <div class="header">
+        <h1 id="tituloRegistro">Registro de Comprador</h1>
+   </div>
+        
+    <div class="content">
+       <main class="main">
+         <form action="data.php" method="post">
+            <legend>Datos de la Cuenta</legend>
+              <br>
+                <label for="nombre">Nombre:</label><br>
+                <input type="text" name="nombre" id="nombre" value="Escribe tu nombre" onfocus="vaciar(this)" onblur="verificarEntrada(this)"><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" name="name" id="email"><br><br>
+
+                <label for="contraseña">Contraseña:</label><br>
+                <input type="password" name="contraseña" id="contraseña"><br><br> 
+
+                <label>Plataforma Preferida:</label><br>
+                <input type="radio" name="plataforma" value="PC"> PC
+                <input type="radio" name="plataforma" value="Consola"> Consola
+
+               <br><br>
+                  
+    <div style="background-color: #06046dc2; padding: 15px; border-radius: 5px;">
+        <p>¿Cual es el juego mas vendido de la historia?</p>
+        <input type="text" id="respuesta" value="">
+        <button type="button" onclick="res()">Verificar</button>
+        <p><div id="resultado"></div></p>
+        </div>
+    </form>
+</main>
+
+    <aside class="sidebar">
+    <div>
+        <fieldset>
+            <legend>Ajustes de Tienda</legend>
+            <label>
+            <input type="checkbox" name="Verificación" value="si"> Recibir ofertas
+            </label><br><br>
+            <label>Membresía:</label><br>
+                <select> 
+                    <option>Estándar</option>
+                    <option>VIP</option>
+                </select>
+                      
+                <br><br>
+                <p style="font-size: 12px; margin-bottom: 5px;">Elige tu Avatar:</p>
+                <img id="milmagen" src="Leon.jpg" width="120" style="cursor: pointer; border-radius: 4px;">
+        </fieldset>
+                </div>
+            </aside>
+        </div>
+        
+        <div class="footer">
+            <fieldset>
+                <legend>Descripciónn</legend>
+                <textarea name="Descripción" rows="3" cols="40"></textarea>
+            </fieldset>
+            <br>
+            
+        <div id="miElemento" style="width: 220px; height: 50px; background-color: lightblue; text-align: center; line-height: 50px; font-size: 14px; cursor: pointer; margin: 10px auto; color: #000;">
+                Haz clic o doble clic aquí
+        </div>
+            
+            <div style="text-align: center;">
+                <a href="https://www.xbox.com/es-MX">
+                <button type="button" style="padding: 10px 20px; cursor: pointer; font-weight: bold; background-color: #573aa8; color: white; border: 1px solid #d1b3d9; border-radius: 5px;">Sitio Oficial</button>
+                </a>
+                <a href="Juegos.html">
+                <button type="button" style="padding: 10px 20px; cursor: pointer; font-weight: bold; background-color: #573aa8; color: white; border: 1px solid #d1b3d9; border-radius: 5px;">Ver Catálogo de Juegos</button>
+                </a>
+            </div>
+            
+            <br>
+            <p>Espinoza Rubio Jorge de Jesús
+            </div>
+            </div>
+
+            <script src="script.js"></script>
+            </body>
+            </html>

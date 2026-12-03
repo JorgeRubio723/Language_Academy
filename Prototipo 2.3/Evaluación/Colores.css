@@ -1,0 +1,45 @@
+h1 {
+    color: #3609b1;
+}
+p {
+    color: #17acc0;
+}
+h2 {
+    color: #b10909;
+}
+label {
+    color: #000000;
+}
+.container { 
+    max-width: 1000px; 
+    margin: auto; 
+    font-family: Arial, sans-serif;
+    background-color: #5e08c0;
+    width: 100%;
+}
+.header, .footer { 
+    background-color: #029b7a;
+    padding: 30px; text-align: center;
+    width: 100%;
+}
+.content { 
+    display: flex; gap: 20px; 
+    width: 100%;
+}
+main { 
+    flex: 3; 
+    width: 100%;
+}
+.sidebar { 
+    flex: 1; 
+    background-color: #06046dc2; 
+    padding: 10px;
+    width: 100%;
+}
+section { 
+    margin-bottom: 20px; 
+}
+.sidebar input, .sidebar button { padding: 8px; border: 1px solid #d1b3d9; border-radius: 5px; }
+.sidebar button { background-color: #573aa8; color: rgb(7, 70, 153); cursor: pointer; font-weight: bold; border: none; }
+.sidebar button:hover { background-color: #b48cb4; }
+ul { padding-left: 20px; }

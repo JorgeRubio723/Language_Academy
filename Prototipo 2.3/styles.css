@@ -1,0 +1,94 @@
+/* ===== Colores del diseño (cámbialos aquí y se actualiza todo) ===== */
+:root{--panel:rgba(15,23,42,.6);--cian:#00f0ff;--verde:#00ff80;--texto:#e2e8f0;--tenue:#94a3b8;--linea:rgba(0,240,255,.18);--rojo:#ff6464}
+
+/* ===== Base ===== */
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:var(--texto);min-height:100vh;display:flex;padding:20px 10px;
+  background:radial-gradient(circle at 10% 20%,rgba(0,240,255,.08),transparent 40%),radial-gradient(circle at 90% 80%,rgba(0,255,128,.08),transparent 40%),linear-gradient(180deg,#050811,#0a0e1a)}
+.aplicacion{width:100%;max-width:1000px;margin:auto;overflow:hidden;background:rgba(10,14,26,.85);backdrop-filter:blur(16px);border:1px solid rgba(0,240,255,.25);border-radius:20px;box-shadow:0 0 35px rgba(0,0,0,.9),0 0 15px rgba(0,240,255,.15)}
+header{padding:24px 20px;text-align:center;background:rgba(15,23,42,.9);border-bottom:1px solid rgba(0,255,128,.2)}
+h1{color:var(--cian);font-size:2rem;letter-spacing:3px;text-transform:uppercase;text-shadow:0 0 12px rgba(0,240,255,.6)}
+header p{color:var(--verde);margin-top:4px}
+h2{color:var(--verde);font-size:1.25rem;margin-bottom:14px}
+footer{padding:15px;text-align:center;color:#64748b;font-size:.85rem;border-top:1px solid rgba(255,255,255,.05)}
+:focus-visible{outline:2px solid var(--verde);outline-offset:2px}
+
+/* ===== Estructura: contenido + panel lateral ===== */
+.cuadricula{display:flex;gap:24px;padding:24px}
+main{flex:2;min-width:0}
+aside{flex:1;display:none;flex-direction:column;gap:16px}
+.con-sesion aside{display:flex}            /* JS agrega .con-sesion al iniciar sesión */
+.vista{display:none;background:var(--panel);border:1px solid var(--linea);border-radius:14px;padding:20px}
+.vista.activa{display:block}            /* solo se ve una pantalla a la vez */
+.descripcion{color:var(--tenue);font-size:.9rem;text-align:center;min-height:1.4em}
+
+/* ===== Formularios ===== */
+label{display:block;color:#cbd5e1;font-size:.9rem;margin:14px 0 6px}
+input{width:100%;padding:12px 14px;background:#050811;border:1px solid rgba(0,240,255,.3);border-radius:10px;color:var(--cian);font-size:.95rem;outline:none;transition:border-color .2s,box-shadow .2s}
+input:focus{border-color:var(--verde);box-shadow:0 0 12px rgba(0,255,128,.4)}
+.mensaje-error{color:var(--rojo);font-weight:700;font-size:.9rem;margin-top:12px;min-height:1.2em}
+.pestanas{display:flex;gap:10px;margin-bottom:18px}
+.pestana{flex:1;padding:12px;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;color:var(--tenue);background:rgba(15,23,42,.8);border:1px solid rgba(0,240,255,.2)}
+.pestana.activa{color:var(--cian);border-color:var(--cian);background:linear-gradient(135deg,rgba(0,240,255,.2),rgba(0,255,128,.2));box-shadow:0 0 15px rgba(0,240,255,.3)}
+
+/* ===== Botones ===== */
+.boton{display:block;width:100%;margin-top:14px;padding:13px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;color:#050811;background:linear-gradient(135deg,#00c8ff,#00ff80);box-shadow:0 0 15px rgba(0,255,128,.3);transition:transform .2s,box-shadow .2s}
+.boton:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 0 25px rgba(0,255,128,.6)}
+.boton:disabled{background:#1e293b;color:#64748b;box-shadow:none;cursor:not-allowed}
+.boton.secundario{background:rgba(15,23,42,.9);color:var(--cian);border:1px solid var(--cian);box-shadow:none}
+.boton.secundario:hover{background:rgba(0,240,255,.15)}
+
+/* ===== Idiomas y lecciones ===== */
+.opcion,.elemento{display:flex;flex-direction:column;gap:4px;width:100%;margin-bottom:12px;padding:18px;text-align:left;font:inherit;color:var(--texto);cursor:pointer;background:rgba(15,23,42,.7);border:1px solid rgba(0,255,128,.2);border-radius:14px;transition:border-color .2s,box-shadow .2s}
+.opcion:hover,.elemento:hover{border-color:var(--verde);box-shadow:0 0 18px rgba(0,255,128,.25)}
+.opcion b,.elemento b{color:var(--verde);font-size:1.05rem}
+.opcion span,.elemento span{color:var(--tenue);font-size:.85rem}
+.material{max-height:300px;overflow-y:auto;margin:12px 0}
+.fila{display:flex;gap:14px;align-items:baseline;padding:10px 0;border-bottom:1px solid rgba(0,255,128,.1)}
+.fila b{min-width:90px;max-width:42%;color:var(--verde)}
+.fila span{color:var(--tenue);font-size:.85rem}
+.fila img{width:44px;height:44px;object-fit:contain;flex-shrink:0;align-self:center}
+
+/* ===== Práctica ===== */
+.objetivo{font-size:clamp(1.5rem,6vw,3rem);font-weight:800;text-align:center;color:var(--verde);text-shadow:0 0 24px rgba(0,255,128,.5)}
+.practica{display:flex;gap:14px;margin:12px 0}
+.camara,.referencia{height:260px;border-radius:14px;background:#050811;border:1px solid var(--linea)}
+.camara{flex:1;min-width:0;position:relative;overflow:hidden}
+.camara video,.camara canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.referencia{width:170px;display:flex;align-items:center;justify-content:center;padding:8px}
+.referencia img{max-width:100%;max-height:100%;object-fit:contain}
+#respuesta{text-align:center;font-weight:700;min-height:1.6em;color:var(--tenue)}
+#respuesta.bien{color:var(--verde)}
+#respuesta.mal{color:var(--rojo)}
+.acciones{display:flex;align-items:center;gap:10px;margin-top:10px}
+.acciones span{flex:1;color:var(--tenue)}
+.acciones .boton{width:auto;margin:0;padding:10px 16px}
+
+/* ===== Panel del jugador ===== */
+.tarjeta{background:rgba(15,23,42,.7);border:1px solid rgba(0,255,128,.2);border-radius:14px;padding:18px}
+.tarjeta h3{color:var(--cian);margin-bottom:6px}
+.etiqueta{display:inline-block;margin-bottom:10px;padding:4px 10px;border-radius:20px;font-size:.8rem;font-weight:700;color:var(--verde);border:1px solid var(--verde);background:rgba(0,255,128,.15)}
+.barra{height:12px;margin-top:10px;border-radius:99px;overflow:hidden;background:rgba(0,255,128,.1);border:1px solid rgba(0,255,128,.2)}
+.barra i{display:block;height:100%;width:0;background:linear-gradient(90deg,#00c8ff,#00ff80);transition:width .6s}
+
+/* ===== Abecedario, pantalla de carga y visor ===== */
+.abecedario{display:block;width:100%;max-height:340px;object-fit:contain;margin:0 auto 18px;background:#f8f5ee;border-radius:12px;border:1px solid var(--linea)}
+.ampliable{cursor:zoom-in}
+.cargando{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;background:rgba(5,8,17,.93);color:var(--tenue)}
+.cargando .boton{width:auto;margin:0;padding:10px 18px}
+.girador{width:38px;height:38px;border-radius:50%;border:4px solid rgba(0,240,255,.2);border-top-color:var(--verde);animation:giro 1s linear infinite}
+@keyframes giro{to{transform:rotate(360deg)}}
+#visor{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(5,8,17,.95);cursor:zoom-out}
+#visor img{max-width:100%;max-height:100%;object-fit:contain;background:#f8f5ee;border-radius:10px}
+
+.nivel{color:var(--cian);font-size:.95rem;margin:18px 0 8px}
+
+/* ===== Aviso emergente ===== */
+#aviso{position:fixed;top:20px;left:50%;transform:translate(-50%,-150%);max-width:90%;padding:12px 22px;border-radius:12px;font-weight:700;text-align:center;color:#050811;background:linear-gradient(135deg,#00c8ff,#00ff80);box-shadow:0 0 30px rgba(0,255,128,.5);opacity:0;transition:transform .3s,opacity .3s;z-index:9}
+#aviso.visible{transform:translate(-50%,0);opacity:1}
+#aviso.fallo{color:#fff;background:#dc2626;box-shadow:0 0 30px rgba(220,38,38,.5)}
+
+/* ===== Celular ===== */
+@media(max-width:768px){.cuadricula,.practica{flex-direction:column}.referencia{width:100%;height:180px}h1{font-size:1.5rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}

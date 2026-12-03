@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Language Academy · Lengua de Señas Mexicana</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- MediaPipe: detecta la mano con la cámara -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+  <!-- Tu lógica: va al final para que cargue después de MediaPipe -->
+  <script defer src="script.js"></script>
+</head>
+<body>
+<div class="aplicacion">
+  <header>
+    <h1>Language Academy</h1>
+    <p>Aprende Lengua de Señas Mexicana (LSM)</p>
+  </header>
+
+  <div class="cuadricula">
+    <main>
+      <!-- 1. Acceso -->
+      <section id="vista-acceso" class="vista activa">
+        <div class="pestanas">
+          <button class="pestana activa" data-pestana="ingreso">Iniciar sesión</button>
+          <button class="pestana" data-pestana="registro">Registrarse</button>
+        </div>
+        <form id="formulario-ingreso">
+          <label for="ingreso-correo">Correo electrónico</label>
+          <input type="email" id="ingreso-correo" placeholder="tu@correo.com" required autocomplete="email">
+          <label for="ingreso-clave">Contraseña</label>
+          <input type="password" id="ingreso-clave" placeholder="••••••••" required autocomplete="current-password">
+          <p class="mensaje-error" id="mensaje-ingreso" role="alert"></p>
+          <button class="boton">Entrar a la academia</button>
+        </form>
+        <form id="formulario-registro" hidden>
+          <label for="registro-nombre">Nombre de usuario</label>
+          <input type="text" id="registro-nombre" placeholder="Ej. Ana123" required autocomplete="username">
+          <label for="registro-correo">Correo electrónico</label>
+          <input type="email" id="registro-correo" placeholder="tu@correo.com" required autocomplete="email">
+          <label for="registro-clave">Contraseña</label>
+          <input type="password" id="registro-clave" placeholder="Mínimo 6 caracteres" minlength="6" required autocomplete="new-password">
+          <p class="mensaje-error" id="mensaje-registro" role="alert"></p>
+          <button class="boton">Crear cuenta</button>
+        </form>
+      </section>
+
+      <!-- 2. Elegir qué aprender -->
+      <section id="vista-ruta" class="vista">
+        <h2>Hola, <span id="nombre-saludo"></span></h2>
+        <p class="descripcion">¿Qué quieres aprender?</p>
+        <button class="opcion" data-ruta="alfabeto"><b>🔤 Alfabeto</b><span>Aprende a deletrear con las manos</span></button>
+        <button class="opcion" data-ruta="palabras"><b>💬 Palabras completas</b><span>Palabras, oraciones y conversaciones</span></button>
+      </section>
+
+      <!-- 3. Lista de lecciones -->
+      <section id="vista-lecciones" class="vista">
+        <h2 id="titulo-lecciones"></h2>
+        <p class="descripcion" id="texto-abecedario">Abecedario de referencia · toca la imagen para ampliarla</p>
+        <img id="imagen-abecedario" class="abecedario ampliable" alt="Abecedario de la Lengua de Señas Mexicana">
+        <div id="lista-lecciones"></div>
+        <button class="boton secundario" data-ir="ruta">← Cambiar de tema</button>
+      </section>
+
+      <!-- 4. Detalle de una lección -->
+      <section id="vista-leccion" class="vista">
+        <h2 id="titulo-leccion"></h2>
+        <p class="descripcion" id="descripcion-leccion"></p>
+        <div class="material" id="material-leccion"></div>
+        <button class="boton" id="boton-iniciar">▶ Iniciar práctica</button>
+        <button class="boton" id="boton-reclamar" disabled>🔒 Completa la práctica para reclamar +10 XP</button>
+        <button class="boton secundario" data-ir="lecciones">← Volver a lecciones</button>
+      </section>
+
+      <!-- 5. Práctica -->
+      <section id="vista-practica" class="vista">
+        <h2 id="titulo-practica"></h2>
+        <div class="objetivo" id="objetivo-practica"></div>
+        <p class="descripcion" id="descripcion-practica"></p>
+        <div id="parametros-practica" class="parametros"></div>
+        <div class="practica">
+          <div class="camara" id="caja-camara">
+            <video id="video-camara" autoplay playsinline muted></video><canvas id="lienzo-manos"></canvas>
+            <div class="cargando" id="pantalla-carga" hidden>
+              <div class="girador"></div>
+              <p id="texto-carga"></p>
+              <button class="boton secundario" id="boton-reintentar" hidden>Reintentar</button>
+            </div>
+          </div>
+          <div class="referencia" id="caja-referencia"><img id="imagen-referencia" class="ampliable" alt="Seña de referencia"></div>
+        </div>
+        <p id="respuesta" role="status"></p>
+        <div class="acciones">
+          <span>Progreso: <b id="progreso-practica"></b></span>
+          <button class="boton secundario" id="boton-saltar">Saltar</button>
+          <button class="boton secundario" id="boton-salir">Salir</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Panel del jugador (aparece al iniciar sesión) -->
+    <aside>
+      <div class="tarjeta">
+        <span class="etiqueta">● Guardado en este dispositivo</span>
+        <h3 id="jugador-nombre"></h3>
+        <p>Nivel <b id="jugador-nivel">1</b> · XP <b id="jugador-xp">0</b> / 100</p>
+        <div class="barra"><i id="jugador-barra"></i></div>
+      </div>
+      <button class="boton secundario" id="boton-cerrar-sesion">Cerrar sesión</button>
+    </aside>
+  </div>
+
+  <footer>Language Academy — Los Eso Brad sin Leo.</footer>
+</div>
+<div id="visor" hidden><img id="visor-imagen" alt=""></div>
+<div id="aviso" role="status"></div>
+</body>
+</html>
