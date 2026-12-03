@@ -122,7 +122,7 @@ document.addEventListener('click', (e) => {
 $('visor').onclick = () => ($('visor').hidden = true);
 
 /* ========== 3. DATOS DEL USUARIO (CONECTADO A MONGODB) ========== */
-const API_URL = 'http://localhost:3000/api';
+const API_URL = '/api';
 
 async function cifrar(texto) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
