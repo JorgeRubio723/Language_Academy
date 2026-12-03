@@ -121,10 +121,8 @@ document.addEventListener('click', (e) => {
 });
 $('visor').onclick = () => ($('visor').hidden = true);
 
-/* ========== 3. DATOS DEL USUARIO ========== */
-const CLAVE_ALMACEN = 'academia_usuarios';
-const leerUsuarios = () => { try { return JSON.parse(localStorage.getItem(CLAVE_ALMACEN)) || []; } catch { return []; } };
-const guardarUsuarios = (lista) => { try { localStorage.setItem(CLAVE_ALMACEN, JSON.stringify(lista)); return true; } catch { return false; } };
+/* ========== 3. DATOS DEL USUARIO (CONECTADO A MONGODB) ========== */
+const API_URL = 'http://localhost:3000/api';
 
 async function cifrar(texto) {
   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(texto));
@@ -132,19 +130,52 @@ async function cifrar(texto) {
 }
 
 async function registrar(nombre, correo, clave) {
-  const lista = leerUsuarios();
-  if (lista.some((u) => u.correo.toLowerCase() === correo.toLowerCase())) return 'Ese correo ya está registrado en este dispositivo.';
-  lista.push({ id: 'u' + Date.now(), nombre, correo, claveCifrada: await cifrar(clave), xp: 0, nivel: 1, completadas: [] });
-  return guardarUsuarios(lista) ? '' : 'No se pudo guardar la cuenta en este navegador.';
+  try {
+    const claveCifrada = await cifrar(clave);
+    const res = await fetch(`${API_URL}/registro`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ nombre, correo, claveCifrada })
+    });
+    const data = await res.json();
+    if (!res.ok) return data.error || 'No se pudo registrar el usuario.';
+    return '';
+  } catch {
+    return 'No se pudo conectar con el servidor (verifica que npm.cmd start esté corriendo).';
+  }
 }
 
 async function iniciarSesion(correo, clave) {
-  const cifrada = await cifrar(clave);
-  return leerUsuarios().find((u) => u.correo.toLowerCase() === correo.toLowerCase() && u.claveCifrada === cifrada) || null;
+  try {
+    const claveCifrada = await cifrar(clave);
+    const res = await fetch(`${API_URL}/login`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ correo, claveCifrada })
+    });
+    if (!res.ok) return null;
+    return await res.json();
+  } catch {
+    avisar('No se pudo conectar con el servidor.', true);
+    return null;
+  }
 }
 
-function guardarProgreso() {
-  guardarUsuarios(leerUsuarios().map((u) => (u.id === usuario.id ? { ...u, xp: usuario.xp, nivel: usuario.nivel, completadas: usuario.completadas } : u)));
+async function guardarProgreso() {
+  try {
+    await fetch(`${API_URL}/progreso`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        id: usuario.id,
+        xp: usuario.xp,
+        nivel: usuario.nivel,
+        completadas: usuario.completadas
+      })
+    });
+  } catch {
+    avisar('No se pudo guardar el progreso en MongoDB.', true);
+  }
 }
 
 const yaCompletada = (id) => usuario.completadas.includes(id);
@@ -171,7 +202,7 @@ $('formulario-registro').addEventListener('submit', async (e) => {
   const error = await registrar($('registro-nombre').value.trim(), correo, $('registro-clave').value);
   escribir('mensaje-registro', error);
   if (error) return;
-  avisar('⚡ Cuenta creada. Inicia sesión.');
+  avisar('⚡ Cuenta creada en MongoDB. Inicia sesión.');
   cambiarPestana('ingreso');
   $('ingreso-correo').value = correo;
 });
@@ -693,14 +724,14 @@ function alResultado(resultado) {
 }
 
 /* ========== 7. RECOMPENSA (XP) ========== */
-$('boton-reclamar').onclick = () => {
+$('boton-reclamar').onclick = async () => {
   $('boton-reclamar').disabled = true;
   const primeraVez = !yaCompletada(leccion.id);
   if (primeraVez) {
     usuario.completadas.push(leccion.id);
     usuario.xp += XP_POR_LECCION;
     if (usuario.xp >= XP_POR_NIVEL) { usuario.nivel++; usuario.xp -= XP_POR_NIVEL; }
-    guardarProgreso();
+    await guardarProgreso();
     pintarJugador();
   }
   avisar(primeraVez ? `⚡ ¡+${XP_POR_LECCION} XP!` : 'Lección repetida: sin XP extra');
